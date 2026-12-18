@@ -1012,6 +1012,15 @@ def pipeline_vedb(session,
         ({eye: list of paths, one per validation epoch}). Eyelid outputs are
         computed but not returned.
     """
+    try:
+        import cv2
+    except ImportError:
+        cv2 = None
+
+    if cv2 is None or cv2.__version__=='4.11.0':
+        raise RuntimeError(f'Need OpenCV version 4.10, found {cv2.__version__}')
+        
+
     # Input folder
     input_dir = input_base.expanduser() / session
     # Output folder - For now, assume output to separate folder structure from input 
